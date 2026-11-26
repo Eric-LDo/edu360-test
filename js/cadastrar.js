@@ -1,4 +1,4 @@
-const from = document.getElementById('form-cadastro')
+const form = document.getElementById('form-cadastro')
 const campoNome = document.getElementById('cadastro-nome')
 const campoEmail = document.getElementById('cadastro-email')
 const campoTelefone = document.getElementById('cadastro-telefone')
@@ -6,7 +6,7 @@ const campoSenha = document.getElementById('cadastro-senha')
 const campoConfirmar = document.getElementById('cadastro-confirmar')
 const campoTermo = document.querySelector('input[name="termos"]')
 
-from.addEventListener("submit",function (evento){
+form.addEventListener("submit",function (evento){
     evento.preventDefault();
     let nome = campoNome.value.trim();
     let email = campoEmail.value.trim().toLowerCase();
@@ -39,7 +39,7 @@ from.addEventListener("submit",function (evento){
         email: email,
         telefone: telefone,
         senha: senha,
-        novidades: from.querySelector('input[name="novidades"]').checked,
+        novidades: form.querySelector('input[name="novidades"]').checked,
         criadoEm: new Date().toISOString()
     });
 
