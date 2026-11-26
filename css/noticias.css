@@ -1,0 +1,158 @@
+/* ---------- PÁGINA DE NOTÍCIAS ---------- */
+.noticias.container-estreito{
+    max-width: 760px;
+}
+
+.container.noticias{
+    padding-top: 40px;
+    padding-bottom: 56px;
+}
+
+.noticias-topo h1{
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.noticias-topo p{
+    margin-top: 4px;
+    font-size: 1rem;
+    color: #b8c4de;
+}
+
+/* Feed: uma coluna de cards que continua descendo com a rolagem */
+.feed{
+    display: grid;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+/* Card de notícia (mesmo estilo do card de curso da home) */
+.post{
+    overflow: hidden;
+    background: var(--superficie);
+    border: 1px solid rgba(120, 160, 230, 0.45);
+    border-radius: 24px;
+    box-shadow: 0 8px 28px rgba(37, 99, 235, 0.22);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.post:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 12px 34px rgba(37, 99, 235, 0.4);
+}
+
+/* Foto ou vídeo no topo do card */
+.post-midia{
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--borda); /* aparece se a imagem não carregar */
+}
+
+.post-corpo{
+    padding: 20px;
+}
+
+.post-info{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.data{
+    font-size: 0.75rem;
+    color: var(--texto-suave);
+}
+
+.post-corpo h2{
+    margin-bottom: 10px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.post-corpo p{
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--texto-suave);
+}
+
+.post-rodape{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px solid var(--borda);
+    font-size: 0.75rem;
+    color: var(--texto-suave);
+}
+
+.post-rodape span{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.post-link{
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--azul-claro);
+}
+
+.post-link:hover{
+    text-decoration: underline;
+}
+
+.mais{
+    display: flex;
+    justify-content: center;
+    margin-top: 32px;
+}
+
+.botao-mais{
+    padding: 10px 28px;
+    background: transparent;
+    color: var(--texto);
+    border: 1px solid var(--texto);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.botao-mais:hover{
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* ---------- RESPONSIVIDADE ---------- */
+
+/* Celulares */
+@media (max-width: 600px){
+    .container.noticias{
+        padding-top: 24px;
+    }
+
+    .noticias-topo h1{
+        font-size: 1.8rem;
+    }
+
+    .noticias-topo p{
+        font-size: 0.95rem;
+    }
+
+    .post{
+        border-radius: 20px;
+    }
+
+    .post-corpo{
+        padding: 16px;
+    }
+
+    .post-corpo h2{
+        font-size: 1.1rem;
+    }
+}

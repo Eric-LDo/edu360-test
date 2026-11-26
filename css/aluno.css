@@ -1,0 +1,469 @@
+/* ---------- CORES (só da área do aluno) ---------- */
+:root{
+    --lateral: #0a1322;
+    --borda-lateral: #1c2740;
+    --altura-topo: 63px;
+    --largura-lateral: 267px;
+}
+
+ul{
+    list-style: none;
+}
+
+/* Caixa que abre/fecha o menu lateral (sem JavaScript) */
+.menu-toggle{
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ---------- TOPO (header) ---------- */
+.topo{
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: var(--altura-topo);
+    padding: 0 24px 0 31px;
+    background-color: var(--fundo);
+    border-bottom: 1px solid var(--borda-lateral);
+}
+
+.botao-menu{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.botao-menu:hover{
+    background: #1a2540;
+    color: #a9bdf0;
+}
+
+.menu-toggle:focus-visible ~ .topo .botao-menu{
+    outline: 2px solid var(--azul-claro);
+}
+
+.topo-acoes{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-left: auto;
+}
+
+.usuario{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.usuario:hover{
+    color: var(--link);
+}
+
+.avatar{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: #1d4ed8;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+/* ---------- DIVISÃO DA TELA ---------- */
+.layout{
+    display: grid;
+    grid-template-columns: auto 1fr;
+    min-height: calc(100vh - var(--altura-topo));
+}
+
+/* ---------- Menu lateral (aside) ---------- */
+.lateral{
+    position: sticky;
+    top: var(--altura-topo);
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - var(--altura-topo));
+    width: var(--largura-lateral);
+    overflow: hidden;
+    background: var(--lateral);
+    border-right: 1px solid var(--borda-lateral);
+    transition: width 0.25s ease;
+}
+
+.menu-lateral{
+    flex: 1;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 10px 16px;
+}
+
+.menu-titulo{
+    margin: 6px 0 3px;
+    padding: 0 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #b4c0d8;
+}
+
+.menu-titulo:first-child{
+    margin-top: 0;
+}
+
+.menu-lateral li{
+    margin-bottom: 3px;
+}
+
+.menu-lateral a{
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    height: 31px;
+    padding: 0 12px;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.menu-lateral a:hover{
+    background: #14213b;
+    color: #8ab4ff;
+}
+
+.menu-lateral a.ativo{
+    background: #1556d8;
+    color: var(--texto);
+}
+
+/* Rodapé do menu lateral (footer) */
+.lateral-rodape{
+    padding: 14px 16px 10px;
+    border-top: 1px solid var(--borda-lateral);
+}
+
+.botao-explorar{
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 42px;
+    background: linear-gradient(90deg, #2f66e8, #2149c7);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35);
+    transition: filter 0.2s;
+}
+
+.botao-explorar:hover{
+    filter: brightness(1.15);
+}
+
+.sair{
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    height: 28px;
+    margin-top: 6px;
+    padding: 0 12px;
+    font-size: 0.875rem;
+    color: #fb7185;
+}
+
+.sair:hover{
+    text-decoration: underline;
+}
+
+.links-legais{
+    display: flex;
+    gap: 12px;
+    margin-top: 4px;
+    padding: 0 12px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    color: #b4c0d8;
+}
+
+.links-legais a:hover{
+    color: var(--link);
+}
+
+/* ---------- Conteúdo principal (main) ---------- */
+.principal{
+    min-width: 0;
+    padding: 24px 24px 56px;
+}
+
+.principal-conteudo{
+    max-width: 1008px;
+    margin: 0 auto;
+}
+
+/* Boas-vindas + números */
+.boas-vindas{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.boas-vindas h1{
+    font-size: 1.48rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.boas-vindas p{
+    font-size: 0.86rem;
+    color: #c3cde0;
+}
+
+.numeros{
+    display: flex;
+    gap: 12px;
+}
+
+.numero{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 183px;
+    padding: 12px 16px;
+    background: #0f1a2e;
+    border: 1px solid #263353;
+    border-radius: 10px;
+}
+
+.numero-icone{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: #243556;
+    color: #a9bdf0;
+    border-radius: 8px;
+}
+
+.numero small{
+    display: block;
+    max-width: 70px;
+    font-size: 0.75rem;
+    line-height: 1.25;
+    color: #aab6cd;
+}
+
+.numero strong{
+    display: block;
+    font-size: 1.1rem;
+    line-height: 1.3;
+}
+
+/* Seções */
+.secao{
+    margin-top: 24px;
+}
+
+.secao-topo{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 14px;
+}
+
+.secao-topo h2{
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.ver-todos{
+    font-size: 0.875rem;
+    color: var(--link);
+}
+
+.ver-todos:hover{
+    text-decoration: underline;
+}
+
+.vazio{
+    padding: 22px 24px;
+    text-align: center;
+    font-size: 0.86rem;
+    color: #93a5c7;
+    border: 1px dashed #3a4560;
+    border-radius: 10px;
+}
+
+.vazio a{
+    color: var(--link);
+}
+
+.vazio a:hover{
+    text-decoration: underline;
+}
+
+/* Cards de curso recomendados */
+.principal .lista-cursos{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 240px);
+    gap: 24px;
+}
+
+.principal .card-corpo h3{
+    margin: 12px 0 10px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* ---------- RESPONSIVIDADE ---------- */
+
+/* Computador: o botão ☰ recolhe o menu para uma faixa só com ícones */
+@media (min-width: 901px){
+    .menu-toggle:checked ~ .layout .lateral{
+        width: 63px;
+    }
+
+    .menu-toggle:checked ~ .layout .menu-lateral{
+        padding: 12px 8px;
+    }
+
+    .menu-toggle:checked ~ .layout .menu-lateral li{
+        margin-bottom: 1px;
+    }
+
+    /* some o texto e deixa só o ícone centralizado */
+    .menu-toggle:checked ~ .layout .rotulo,
+    .menu-toggle:checked ~ .layout .botao-explorar,
+    .menu-toggle:checked ~ .layout .links-legais{
+        display: none;
+    }
+
+    .menu-toggle:checked ~ .layout .menu-lateral a,
+    .menu-toggle:checked ~ .layout .sair{
+        justify-content: center;
+        gap: 0;
+        padding: 0;
+    }
+
+    /* os títulos das seções viram uma linha fina */
+    .menu-toggle:checked ~ .layout .menu-titulo{
+        height: 1px;
+        margin: 8px 0;
+        padding: 0;
+        overflow: hidden;
+        font-size: 0;
+        background: #26324d;
+    }
+
+    .menu-toggle:checked ~ .layout .menu-titulo:first-child{
+        display: none;
+    }
+
+    .menu-toggle:checked ~ .layout .lateral-rodape{
+        padding: 14px 8px 13px;
+    }
+
+    .menu-toggle:checked ~ .layout .sair{
+        margin-top: 0;
+    }
+}
+
+/* Tablet e celular: menu lateral vira gaveta que abre sobre o conteúdo */
+@media (max-width: 900px){
+    .layout{
+        grid-template-columns: 1fr;
+    }
+
+    .lateral{
+        display: none;
+        position: fixed;
+        top: var(--altura-topo);
+        left: 0;
+        bottom: 0;
+        z-index: 20;
+        width: var(--largura-lateral);
+        max-width: 85vw;
+        height: auto;
+        box-shadow: 8px 0 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .menu-toggle:checked ~ .layout .lateral{
+        display: flex;
+    }
+}
+
+@media (max-width: 700px){
+    .topo .campo-busca{
+        width: 180px;
+    }
+
+    .usuario-nome{
+        display: none;
+    }
+}
+
+@media (max-width: 600px){
+    .topo{
+        gap: 8px;
+        padding: 0 12px;
+    }
+
+    .topo-acoes{
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .topo .logo{
+        font-size: 1.7rem;
+    }
+
+    .topo .campo-busca{
+        flex: 1;
+        width: auto;
+        min-width: 0;
+    }
+
+    .principal{
+        padding: 20px 16px 40px;
+    }
+
+    .boas-vindas h1{
+        font-size: 1.35rem;
+    }
+
+    .numeros{
+        width: 100%;
+    }
+
+    .numero{
+        flex: 1;
+        width: auto;
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .principal .lista-cursos{
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 400px){
+    .topo .botao-tema{
+        display: none;
+    }
+}

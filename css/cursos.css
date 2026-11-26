@@ -1,0 +1,204 @@
+/* ---------- PÁGINA DE CURSOS (index.html) ---------- */
+
+/* ---------- TOPO ---------- */
+.topo-pagina{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 40px;
+    padding: 24px 32px;
+    background: linear-gradient(135deg, #14244a 0%, #0a1226 55%, #070b17 100%);
+    border: 1px solid #1f2b45;
+    border-radius: 28px;
+}
+
+.topo-pagina h1{
+    font-size: 2.1rem;
+    font-weight: 600;
+    line-height: 1.25;
+    background: linear-gradient(90deg, #3b6fe0, #7dd3fc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.topo-pagina p{
+    font-size: 0.95rem;
+}
+
+.ordenar{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.875rem;
+}
+
+.ordenar select{
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 6px 34px 6px 12px;
+    background-color: #2a3345;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    color: var(--texto);
+    border: 1px solid #566075;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+/* ---------- CONTEÚDO ---------- */
+.conteudo{
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 24px;
+    align-items: start;
+    margin-top: 24px;
+    margin-bottom: 56px;
+}
+
+/* Filtros */
+.filtros{
+    padding: 20px;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+}
+
+.filtros h2{
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.grupo-filtro{
+    margin-bottom: 4px;
+}
+
+.grupo-filtro h3{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 24px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #cdd6ea;
+}
+
+.grupo-filtro h3::after{
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #34405c;
+}
+
+.grupo-filtro label{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 24px;
+    margin-bottom: 8px;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.grupo-filtro input[type="checkbox"]{
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    background-color: #2d323d;
+    border: 1px solid #4b5262;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.grupo-filtro input[type="checkbox"]:checked{
+    background-color: var(--azul);
+    border-color: var(--azul);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5L20 7'/%3E%3C/svg%3E");
+    background-size: 12px;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Caixa que envolve os cards */
+.conteudo .lista-cursos{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 290px);
+    gap: 24px;
+    align-content: start;
+    border-radius: 24px;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.07), rgba(255, 255, 255, 0.01));
+}
+
+/* Detalhes do card de curso nesta página */
+.card-info{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.card-corpo h3{
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.card-corpo p{
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 14px;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--texto-suave);
+}
+
+.card-rodape{
+    display: flex;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--borda);
+    font-size: 0.75rem;
+    color: var(--texto-suave);
+}
+
+.card-rodape span{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ---------- RESPONSIVIDADE ---------- */
+
+/* Filtros ficam acima dos cursos */
+@media (max-width: 900px){
+    .conteudo{
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Celulares */
+@media (max-width: 600px){
+    .topo-pagina{
+        margin-top: 24px;
+        padding: 20px;
+        border-radius: 20px;
+    }
+
+    .topo-pagina h1{
+        font-size: 1.6rem;
+    }
+
+    .conteudo .lista-cursos{
+        grid-template-columns: 1fr;
+    }
+}

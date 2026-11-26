@@ -1,0 +1,234 @@
+/* ---------- PÁGINA DE CONTATO ---------- */
+.contato.container-estreito{
+    max-width: 1024px;
+}
+
+.container.contato{
+    padding-top: 40px;
+    padding-bottom: 56px;
+}
+
+.contato-topo h1{
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.contato-topo p{
+    margin-top: 4px;
+    font-size: 1rem;
+    color: #b8c4de;
+}
+
+.contato-topo p a{
+    color: #7cc3f5;
+}
+
+.contato-topo p a:hover{
+    text-decoration: underline;
+}
+
+.contato-grade{
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    align-items: start;
+    margin-top: 24px;
+}
+
+/* Formulário */
+.form-contato{
+    padding: 30px 32px;
+    background: var(--superficie);
+    border: 1px solid #151f36;
+    border-radius: 10px;
+}
+
+.linha-campos{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.campo{
+    margin-bottom: 14px;
+}
+
+.campo label,
+.campo-topo label{
+    display: block;
+    margin-bottom: 7px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.campo-topo{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.contador{
+    font-size: 0.75rem;
+    color: var(--texto-suave);
+}
+
+.campo-icone{
+    position: relative;
+}
+
+.campo-icone svg{
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #a9bdf0;
+}
+
+.form-contato input[type="text"],
+.form-contato input[type="email"]{
+    width: 100%;
+    height: 45px;
+    padding: 0 8px 0 44px;
+    background: transparent;
+    color: var(--texto);
+    border: 1px solid #4b5870;
+    border-radius: 12px;
+    font-size: 0.97rem;
+}
+
+.form-contato select{
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 32px;
+    padding: 0 36px 0 12px;
+    background-color: #2a3345;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    color: var(--texto);
+    border: 1px solid #566075;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.form-contato textarea{
+    display: block;
+    width: 100%;
+    height: 163px;
+    padding: 14px 16px;
+    background: #0a111f;
+    color: var(--texto);
+    border: 1px solid #3d475c;
+    border-radius: 6px;
+    font-size: 1rem;
+    resize: vertical;
+}
+
+.form-contato input::placeholder,
+.form-contato textarea::placeholder{
+    color: #8b97ad;
+}
+
+.form-contato input:focus,
+.form-contato textarea:focus,
+.form-contato select:focus{
+    outline: none;
+    border-color: #e4eaff;
+    box-shadow: 0 0 0 1px #e4eaff;
+}
+
+.form-rodape{
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+}
+
+.botao-enviar{
+    width: 208px;
+    height: 44px;
+    background: linear-gradient(90deg, #2f66e8, #2149c7);
+    color: var(--texto);
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
+    transition: filter 0.2s;
+}
+
+.botao-enviar:hover{
+    filter: brightness(1.15);
+}
+
+/* Caixa "Outros canais" */
+.outros-canais{
+    padding: 24px;
+    background: #13213f;
+    border-radius: 10px;
+}
+
+.outros-canais h2{
+    margin-bottom: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.canal{
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-size: 1rem;
+    line-height: 1.45;
+    color: #c9d6f0;
+}
+
+.canal:last-child{
+    margin-bottom: 0;
+}
+
+.canal svg{
+    margin-top: 3px;
+    color: #a9bdf0;
+}
+
+/* ---------- RESPONSIVIDADE ---------- */
+
+/* Tablet */
+@media (max-width: 800px){
+    .contato-grade{
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Celulares */
+@media (max-width: 600px){
+    .container.contato{
+        padding-top: 24px;
+    }
+
+    .contato-topo h1{
+        font-size: 1.8rem;
+    }
+
+    .contato-topo p{
+        font-size: 0.95rem;
+    }
+
+    .form-contato{
+        padding: 20px 16px;
+    }
+
+    .linha-campos{
+        grid-template-columns: 1fr; /* nome e e-mail empilhados */
+        gap: 0;
+    }
+
+    .botao-enviar{
+        width: 100%;
+    }
+}

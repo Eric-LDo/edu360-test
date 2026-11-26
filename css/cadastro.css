@@ -1,0 +1,48 @@
+/* ---------- PÁGINA CADASTRO (cadastro.html) ---------- */
+
+/* Dois campos lado a lado (e-mail + telefone, senha + confirmar) */
+.campos-duplos{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+}
+
+/* Medidor de força da senha */
+.forca-senha{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.forca-barras{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+}
+
+.forca-barras span{
+    height: 4px;
+    background: rgba(37, 52, 75, 0.4);
+    border-radius: 999px;
+    transition: background-color 0.2s;
+}
+
+.forca-senha p{
+    font-size: 0.75rem;
+    line-height: 1rem;
+    color: var(--text-secondary);
+}
+
+/* Termos e novidades */
+.aceites{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+@media (min-width: 640px){
+    .campos-duplos{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

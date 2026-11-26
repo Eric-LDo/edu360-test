@@ -1,0 +1,7 @@
+/* ---------- PÁGINA RECUPERAR SENHA (recuperar-senha.html) ---------- */
+
+/* "Lembrou a senha? Voltar para o login" */
+.auth-rodape{
+    text-align: center;
+    color: var(--text-secondary);
+}

@@ -1,0 +1,220 @@
+/* ---------- PÁGINA SOBRE (sobre.html) ---------- */
+.sobre{
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    width: 100%;
+    max-width: 1152px;
+    margin: 0 auto;
+    padding: 48px 16px;
+    color: var(--foreground);
+}
+
+.sobre ol,
+.sobre ul{
+    list-style: none;
+}
+
+/* Apresentação */
+.sobre-destaque{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+}
+
+.selo{
+    padding: 4px 12px;
+    background: var(--tint);
+    color: var(--link);
+    border-radius: 12px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+}
+
+.sobre-destaque h1{
+    max-width: 768px;
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.sobre-destaque p{
+    max-width: 672px;
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    color: var(--text-secondary);
+}
+
+/* Seções "Como funciona" e "No que acreditamos" */
+.sobre-secao{
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.sobre-secao h2{
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 2rem;
+}
+
+.sobre-grade{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.sobre-grade h3{
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.75rem;
+}
+
+.sobre-grade p{
+    color: var(--text-secondary);
+}
+
+.passo,
+.valor{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.passo{
+    padding: 24px;
+    background: var(--superficie);
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+}
+
+.passo-numero{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: var(--action);
+    color: var(--on-dark);
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+.valor-icone{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: var(--tint);
+    color: var(--link);
+    border-radius: 8px;
+}
+
+/* Chamada final */
+.chamada{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 40px 24px;
+    background: #000000;
+    color: var(--on-dark);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.chamada h2{
+    font-size: 1.875rem;
+    font-weight: 700;
+    line-height: 2.25rem;
+}
+
+.chamada-lista{
+    display: flex;
+    gap: 24px;
+    color: #c9c6c5;
+}
+
+.chamada-lista li{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.chamada-lista svg{
+    color: #618bff;
+}
+
+.chamada-botoes{
+    display: flex;
+    gap: 12px;
+}
+
+.botao-criar,
+.botao-ver{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 12px 24px;
+    color: var(--on-dark);
+}
+
+.botao-criar{
+    background: var(--azul);
+    border-radius: 12px;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.botao-criar:hover{
+    background: var(--action-hover);
+}
+
+.botao-ver{
+    border: 1px solid var(--on-dark);
+    border-radius: 6px;
+}
+
+.botao-ver:hover{
+    background: var(--chrome-hover);
+}
+
+/* ---------- RESPONSIVIDADE ---------- */
+
+/* Tablet e celular: cards em uma coluna */
+@media (max-width: 767px){
+    .sobre{
+        padding: 24px 16px;
+    }
+
+    .sobre-destaque h1{
+        font-size: 1.875rem;
+    }
+
+    .sobre-grade{
+        grid-template-columns: 1fr;
+    }
+
+    .chamada h2{
+        font-size: 1.5rem;
+        line-height: 2rem;
+    }
+}
+
+/* Celulares: itens e botões da chamada empilhados */
+@media (max-width: 639px){
+    .chamada-lista,
+    .chamada-botoes{
+        flex-direction: column;
+    }
+
+    .chamada-lista{
+        gap: 8px;
+    }
+}
