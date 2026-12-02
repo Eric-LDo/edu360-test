@@ -6,6 +6,21 @@ const campoSenha = document.getElementById('cadastro-senha')
 const campoConfirmar = document.getElementById('cadastro-confirmar')
 const campoTermo = document.querySelector('input[name="termos"]')
 
+
+// Rascunho: se a página recarregar, o que já foi digitado volta (as senhas não são salvas)
+let rascunho = JSON.parse(localStorage.getItem('rascunhoCadastro')) || {}
+campoNome.value = rascunho.nome || ''
+campoEmail.value = rascunho.email || ''
+campoTelefone.value = rascunho.telefone || ''
+
+form.addEventListener('input', function () {
+    localStorage.setItem('rascunhoCadastro', JSON.stringify({
+        nome: campoNome.value,
+        email: campoEmail.value,
+        telefone: campoTelefone.value
+    }))
+})
+
 form.addEventListener("submit",function (evento){
     evento.preventDefault();
     let nome = campoNome.value.trim();
@@ -19,7 +34,7 @@ form.addEventListener("submit",function (evento){
     if (nome.split(' ').length < 2) error.push('Digite seu nome completo.')
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) error.push('E-mail inválido.');
     if (telefone.length < 10 || telefone.length > 11) error.push('telefone inválido')
-    if (senha.length < 8) error.push('A senha precisa ter pelomenos 8 caracteres.')
+    if (senha.length < 8) error.push('A senha precisa ter pelo menos 8 caracteres.')
     if (senha !== confirmar) error.push('As senhas não conferem.')
     if (!campoTermo.checked) error.push('Você precisa aceitar os termos.')
     if (error.length > 0){
@@ -40,10 +55,12 @@ form.addEventListener("submit",function (evento){
         telefone: telefone,
         senha: senha,
         novidades: form.querySelector('input[name="novidades"]').checked,
+        cursos: [],
         criadoEm: new Date().toISOString()
     });
 
     localStorage.setItem('usuarios', JSON.stringify(usuarios));
+    localStorage.removeItem('rascunhoCadastro')
     alert('Conta criada com sucesso!')
     window.location.href = "entrar.html"
 
